@@ -16,6 +16,7 @@ export default function ProductEdit() {
 
   useEffect(() => {
     let active = true
+    // eslint-disable-next-line react/set-state-in-effect -- reset al cambiar de id
     setLoading(true)
     setError(null)
 

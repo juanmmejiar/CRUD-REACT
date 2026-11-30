@@ -13,12 +13,13 @@ export default function Products() {
   const [productToDelete, setProductToDelete] = useState(null)
   const [deleting, setDeleting] = useState(false)
   const [deleteError, setDeleteError] = useState(null)
-  const [toast, setToast] = useState(null)
+  const [toast, setToast] = useState(() =>
+    location.state?.flash ? { message: location.state.flash, type: 'success' } : null,
+  )
 
-  // Recoge el mensaje que dejan las páginas de crear/editar/eliminar.
+  // Limpia el state de la navegación para que el mensaje no reaparezca.
   useEffect(() => {
     if (location.state?.flash) {
-      setToast({ message: location.state.flash, type: 'success' })
       navigate(location.pathname, { replace: true, state: null })
     }
   }, [location.pathname, location.state, navigate])
@@ -56,59 +57,58 @@ export default function Products() {
     <>
       <PageHeader title="Productos" />
 
-      <div className="container-fluid py-5">
-        <div className="container py-4">
-          <div className="row align-items-end mb-4">
-            <div className="col-lg-8 mb-3 mb-lg-0">
-              <h2 className="section-title position-relative mb-3">Nuestros helados</h2>
-              <p className="text-muted-app mb-0">
-                Administrá el catálogo: creá, editá o eliminá productos. Los cambios se guardan
-                en este navegador.
-              </p>
-            </div>
-            <div className="col-lg-4 text-lg-right">
-              <Link className="btn btn-primary" to="/productos/nuevo">
-                + Nuevo producto
-              </Link>
-            </div>
+      <div className="container py-4">
+        <div className="row align-items-end mb-4">
+          <div className="col-lg-8 mb-3 mb-lg-0">
+            <h2 className="section-title position-relative mb-3">Nuestros helados</h2>
+            <p className="text-muted-app mb-0">
+              Administrá el catálogo: creá, editá o eliminá productos. Los cambios se guardan
+              en este navegador.
+            </p>
           </div>
-
-          <div className="d-flex align-items-center justify-content-between mb-4">
-            {!loading && !error ? (
-              <span className="count-badge" aria-live="polite">
-                {products.length} {products.length === 1 ? 'producto' : 'productos'}
-              </span>
-            ) : (
-              <span />
-            )}
+          <div className="col-lg-4 text-lg-right">
+            <Link className="btn btn-primary" to="/productos/nuevo">
+              + Nuevo producto
+            </Link>
           </div>
-
-          <ProductList
-            products={products}
-            loading={loading}
-            error={error}
-            onRetry={reload}
-            renderActions={(product) => (
-              <>
-                <Link
-                  className="btn btn-sm btn-outline-secondary"
-                  to={`/productos/${product.id}/editar`}
-                  aria-label={`Editar ${product.nombre}`}
-                >
-                  Editar
-                </Link>
-                <button
-                  type="button"
-                  className="btn btn-sm btn-outline-danger"
-                  onClick={() => openDelete(product)}
-                  aria-label={`Eliminar ${product.nombre}`}
-                >
-                  Eliminar
-                </button>
-              </>
-            )}
-          />
         </div>
+
+        <div className="d-flex align-items-center justify-content-between mb-4">
+          {!loading && !error ? (
+            <span className="count-badge" aria-live="polite">
+              {products.length} {products.length === 1 ? 'producto' : 'productos'}
+            </span>
+          ) : (
+            <span />
+          )}
+        </div>
+
+        <ProductList
+          products={products}
+          loading={loading}
+          error={error}
+          onRetry={reload}
+          detailLabel="Ver"
+          renderActions={(product) => (
+            <>
+              <Link
+                className="btn btn-sm btn-outline-secondary"
+                to={`/productos/${product.id}/editar`}
+                aria-label={`Editar ${product.nombre}`}
+              >
+                Editar
+              </Link>
+              <button
+                type="button"
+                className="btn btn-sm btn-outline-danger"
+                onClick={() => openDelete(product)}
+                aria-label={`Eliminar ${product.nombre}`}
+              >
+                Eliminar
+              </button>
+            </>
+          )}
+        />
       </div>
 
       <ConfirmModal

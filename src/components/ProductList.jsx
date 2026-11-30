@@ -25,6 +25,7 @@ export default function ProductList({
   renderActions,
   showDescription = true,
   emptyAction,
+  detailLabel,
 }) {
   if (loading) {
     return (
@@ -76,6 +77,7 @@ export default function ProductList({
             product={product}
             showDescription={showDescription}
             actions={renderActions ? renderActions(product) : null}
+            detailLabel={detailLabel}
           />
         </div>
       ))}

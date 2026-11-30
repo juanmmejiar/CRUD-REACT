@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom'
 
+const CURRENT_YEAR = new Date().getFullYear()
+
 const SOCIALS = [
   { icon: 'fa-instagram', label: 'Instagram', href: 'https://www.instagram.com/' },
   { icon: 'fa-facebook-f', label: 'Facebook', href: 'https://www.facebook.com/' },
@@ -54,7 +56,7 @@ export default function Footer() {
 
           <div className="col-12">
             <p className="m-0">
-              &copy; {new Date().getFullYear()} iCREAM. All Rights Reserved. Designed by{' '}
+              &copy; {CURRENT_YEAR} iCREAM. All Rights Reserved. Designed by{' '}
               <a href="https://htmlcodex.com" target="_blank" rel="noreferrer">
                 HTML Codex
               </a>

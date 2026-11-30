@@ -6,7 +6,12 @@ import { formatPrice } from '../utils/format.js'
  * Tarjeta reutilizable del catálogo. `actions` permite sumar los botones
  * de editar/eliminar sin duplicar el markup en cada página.
  */
-export default function ProductCard({ product, showDescription = false, actions = null }) {
+export default function ProductCard({
+  product,
+  showDescription = false,
+  actions = null,
+  detailLabel = 'Ver helado',
+}) {
   const { id, nombre, precio, descripcion, imagen } = product
 
   const handleImageError = (event) => {
@@ -48,7 +53,7 @@ export default function ProductCard({ product, showDescription = false, actions 
 
       <div className="product-actions">
         <Link to={`/productos/${id}`} className="btn btn-sm btn-secondary">
-          Ver helado
+          {detailLabel}
         </Link>
         {actions}
       </div>

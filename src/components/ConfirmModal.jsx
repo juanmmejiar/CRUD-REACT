@@ -24,8 +24,12 @@ export default function ConfirmModal({
 
   const onCancelRef = useRef(onCancel)
   const loadingRef = useRef(loading)
-  onCancelRef.current = onCancel
-  loadingRef.current = loading
+
+  // Sincroniza los callbacks sin volver a montar el efecto en cada render.
+  useEffect(() => {
+    onCancelRef.current = onCancel
+    loadingRef.current = loading
+  })
 
   useEffect(() => {
     if (!open) return undefined

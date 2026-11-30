@@ -23,6 +23,7 @@ export default function useProducts() {
   }, [])
 
   useEffect(() => {
+    // eslint-disable-next-line react/set-state-in-effect -- carga inicial de datos
     load()
   }, [load])
 

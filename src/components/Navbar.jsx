@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import { Link, NavLink, useLocation } from 'react-router-dom'
+import { useState } from 'react'
+import { Link, NavLink } from 'react-router-dom'
 
 const SOCIALS = [
   { icon: 'fa-instagram', label: 'Instagram', href: 'https://www.instagram.com/' },
@@ -10,12 +10,6 @@ const SOCIALS = [
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
-  const location = useLocation()
-
-  // En móvil, el menú se cierra al cambiar de ruta.
-  useEffect(() => {
-    setOpen(false)
-  }, [location.pathname, location.hash])
 
   const close = () => setOpen(false)
 
@@ -97,7 +91,7 @@ export default function Navbar() {
               </Link>
 
               <div className="navbar-nav mr-auto py-0">
-                <NavLink to="/productos/nuevo" className="nav-item nav-link nav-link--cta" onClick={close}>
+                <NavLink to="/productos/nuevo" end className="nav-item nav-link nav-link--cta" onClick={close}>
                   + Nuevo producto
                 </NavLink>
                 <Link to="/#contacto" className="nav-item nav-link" onClick={close}>

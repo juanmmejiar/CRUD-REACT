@@ -38,9 +38,12 @@ function ScrollManager() {
 export default function App() {
   return (
     <>
+      <a className="skip-link" href="#main-content">
+        Saltar al contenido
+      </a>
       <ScrollManager />
       <Navbar />
-      <main className="app-main">
+      <main id="main-content" className="app-main" tabIndex={-1}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/productos" element={<Products />} />

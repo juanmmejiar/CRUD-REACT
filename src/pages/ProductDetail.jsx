@@ -17,18 +17,20 @@ export default function ProductDetail() {
   const [confirmOpen, setConfirmOpen] = useState(false)
   const [deleting, setDeleting] = useState(false)
   const [deleteError, setDeleteError] = useState(null)
-  const [toast, setToast] = useState(null)
+  const [toast, setToast] = useState(() =>
+    location.state?.flash ? { message: location.state.flash, type: 'success' } : null,
+  )
 
   // Mensaje que llega desde ProductEdit después de guardar.
   useEffect(() => {
     if (location.state?.flash) {
-      setToast({ message: location.state.flash, type: 'success' })
       navigate(location.pathname, { replace: true, state: null })
     }
   }, [location.pathname, location.state, navigate])
 
   useEffect(() => {
     let active = true
+    // eslint-disable-next-line react/set-state-in-effect -- reset al cambiar de id
     setLoading(true)
     setError(null)
 

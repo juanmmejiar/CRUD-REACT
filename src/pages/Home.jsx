@@ -33,16 +33,16 @@ function HeroCarousel() {
   return (
     <section
       aria-label="Helados destacados"
-      className="container-fluid p-0 mb-5 pb-5"
+      className="container-fluid p-0"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      onFocusCapture={() => setHovered(true)}
-      onBlurCapture={() => setHovered(false)}
     >
       <div
         id="header-carousel"
         className="carousel slide"
+        role="region"
         aria-roledescription="carousel"
+        aria-label="Presentación de helados"
       >
         <div className="carousel-inner">
           <div
@@ -103,7 +103,7 @@ function HeroCarousel() {
 function About() {
   return (
     <section id="nosotros" className="container-fluid py-5">
-      <div className="container py-5">
+      <div className="container py-3">
         <div className="row justify-content-center">
           <div className="col-lg-8">
             <h2 className="section-title position-relative text-center mb-5">
@@ -123,8 +123,8 @@ function About() {
               Meet the flavours
             </Link>
           </div>
-          <div className="col-lg-4 my-4 my-lg-0" style={{ minHeight: 400 }}>
-            <div className="position-relative h-100 rounded overflow-hidden">
+          <div className="col-lg-4 my-4 my-lg-0">
+            <div className="position-relative rounded overflow-hidden about-media">
               <img
                 className="position-absolute w-100 h-100"
                 src={aboutPhoto}
@@ -162,7 +162,7 @@ function About() {
 function Promotion({ fromPrice }) {
   return (
     <section className="container-fluid my-5 py-5 px-0" aria-label="Promoción">
-      <div className="row bg-primary m-0">
+      <div className="row bg-primary promotion-section m-0">
         <div className="col-md-6 px-0" style={{ minHeight: 500 }}>
           <div className="position-relative h-100">
             <img
